@@ -466,6 +466,8 @@ nav .fab svg{width:23px;height:23px}
 @media(min-width:720px){body{box-shadow:none;min-height:100vh}nav{bottom:0!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+
+header #bell{display:none!important}header #installBtn{display:grid!important;place-items:center}
 </style>
 </head>
 <body>
@@ -607,7 +609,7 @@ function renderHome(){
 const sav=sum(tx,'savings'),bal=sum(tx,'income')-regularExpenses(tx)-grossSavings(tx),k=track(),n=tx.filter(t=>t.date===today()).length;
 $('#bell').innerHTML=ic('bell')+(n?`<span class="badge">${n>9?'9+':n}</span>`:'');
 const card=(c,name,v,a,b,go)=>`<button class="wallet ${c}" ${go}><i></i><span class="stars"><span>****</span><span>****</span><span>****</span><span>${name}</span></span><span class="row"><span>Total ${name==='INCOME'?'income':'expenses'}<br><b>${money(v)}</b></span><span>${a}<br><strong>${b}</strong></span></span></button>`;
-$('#home').innerHTML=`<div class="home-greeting"><div><small>GOOD MORNING</small><h2>Gbadeyanka Oluwabukunmi</h2></div><button class="round" data-go="analytics" aria-label="View analytics">${ic('bell')}</button></div>
+$('#home').innerHTML=`<div class="home-greeting"><div><small>GOOD MORNING</small><h2>Gbadeyanka Oluwabukunmi</h2></div><button class="round" id="bell" aria-label="Today’s summary">${ic('bell')}</button></div>
 <div class="balance-panel"><div class="balance-caption"><small>TOTAL BALANCE</small><span class="balance-live"><i></i> LIVE</span></div>${big(bal)}<div class="home-actions"><button data-new="expense">${ic('up')}<span>Expense</span></button><button data-new="income">${ic('down')}<span>Income</span></button><button data-new="savings_spend">${ic('save')}<span>Spend savings</span></button></div></div>
 <div class="section-head"><b>My Cards</b><button data-new="savings">＋ Add</button></div>
 <div class="cards">${card('','INCOME',sum(tx,'income'),'ACCOUNT','VISA •••• 1057','data-go="analytics"')}${card('l','SAVINGS',sum(tx,'savings'),'ACCOUNT','VERVE •••• 8164','data-go="data"')}</div>
