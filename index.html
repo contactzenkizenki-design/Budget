@@ -162,7 +162,7 @@ nav{background:var(--card);color:var(--tx);border-color:var(--line)}nav button{c
 
 <dialog id="form"><form>
 <h1 id="formTitle"></h1>
-<label>Transaction type<select name="type"><option value="expense">Expense</option><option value="income">Income</option><option value="savings">Savings</option></select></label>
+<label>Transaction type<select name="type"><option value="expense">Expense</option><option value="income">Income</option><option value="savings">Add to savings</option><option value="savings_spend">Spend from savings</option></select></label>
 <label>Amount (₦)<input name="amount" inputmode="decimal" required placeholder="0.00" autocomplete="off"></label>
 <label>Category<select name="category"></select></label>
 <label>Description<input name="description" required maxlength="120" autocomplete="off"></label>
@@ -177,11 +177,11 @@ nav{background:var(--card);color:var(--tx);border-color:var(--line)}nav button{c
 <script>
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const CATS={expense:['Food & drinks','Transport','Data & airtime','Bills & utilities','Shopping','Health','Education','Entertainment','Family & giving','Personal care','Rent & housing','Other'],income:['Salary','Allowance','Business','Freelance','Gift','Other income'],savings:['Move-out fund','Emergency fund','General savings','Investment']};
+const CATS={expense:['Food & drinks','Transport','Data & airtime','Bills & utilities','Shopping','Health','Education','Entertainment','Family & giving','Personal care','Rent & housing','Other'],income:['Salary','Allowance','Business','Freelance','Gift','Other income'],savings:['Move-out fund','Emergency fund','General savings','Investment'],savings_spend:['Emergency','Transport','Food & drinks','Bills & utilities','Health','Family & giving','Other']};
 const CI={'Food & drinks':'food',Transport:'car','Data & airtime':'wifi','Bills & utilities':'bolt',Shopping:'bag','Rent & housing':'home'};
 const P={food:'M7 3v8M4 3v5a3 3 0 006 0V3M7 11v10M17 21V3c-3 2-4 6-3 11h3',car:'M5 16V11l2-5h10l2 5v5zM5 11h14M7 16v3M17 16v3',wifi:'M3 9a14 14 0 0118 0M6 13a9 9 0 0112 0M9.5 16.5a4 4 0 015 0M12 20h.01',bolt:'M13 2L5 14h6l-1 8 9-12h-6z',bag:'M5 8h14l-1 13H6zM9 9V6a3 3 0 016 0v3',bell:'M6 17V10a6 6 0 0112 0v7l2 1H4zM10 21h4',grid:'M7 4a3 3 0 100 6 3 3 0 000-6zM17 4a3 3 0 100 6 3 3 0 000-6zM7 14a3 3 0 100 6 3 3 0 000-6zM17 14a3 3 0 100 6 3 3 0 000-6z',back:'M15 5l-7 7 7 7',card:'M3 6h18v12H3zM3 10h18M7 14h4',scan:'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M8 12h8M12 8v8',swap:'M4 4h16v16H4zM8 10h8l-3-3M16 14H8l3 3',pie:'M11 4a8 8 0 108 9h-8zM15 3v6h6a7 7 0 00-6-6',user:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7a3 3 0 100 6 3 3 0 000-6zM6 18c2-5 10-5 12 0',home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',plus:'M12 5v14M5 12h14',chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',cal:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4',down:'M17 7L7 17M7 8v9h9',up:'M7 17L17 7M8 7h9v9',save:'M5 3h14v18l-7-4-7 4z',edit:'M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3',del:'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14',sun:'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5',db:'M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
-const TI={income:'down',expense:'up',savings:'save'};
+const TI={income:'down',expense:'up',savings:'save',savings_spend:'save'};
 let db,tx=[],meta={},editing=null,view='home',timer,period='all';
 
 const pad=n=>String(n).padStart(2,'0');
@@ -192,7 +192,9 @@ const diff=(a,b)=>Math.round((Date.parse(b)-Date.parse(a))/864e5);
 const nice=s=>new Date(s+'T12:00').toLocaleDateString('en-NG',{day:'numeric',month:'short',year:'numeric'});
 const money=k=>(k<0?'-':'')+'₦'+(Math.abs(k)/100).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const sum=(a,type)=>a.reduce((n,t)=>n+(!type||t.type===type?t.amount:0),0);
+const sum=(a,type)=>a.reduce((n,t)=>n+(!type?t.amount:type==='expense'?(t.type==='expense'||t.type==='savings_spend'?t.amount:0):type==='savings'?(t.type==='savings'?t.amount:t.type==='savings_spend'?-t.amount:0):t.type===type?t.amount:0),0);
+const regularExpenses=a=>a.reduce((n,t)=>n+(t.type==='expense'?t.amount:0),0);
+const grossSavings=a=>a.reduce((n,t)=>n+(t.type==='savings'?t.amount:0),0);
 const empty=m=>`<div class="empty">${m}</div>`;
 const stat=(l,v,c='')=>`<div class="card"><small>${l}</small><b class="${c}">${v}</b></div>`;
 const toast=m=>{clearTimeout(timer);$('#toast').textContent=m;timer=setTimeout(()=>$('#toast').textContent='',3500)};
@@ -206,7 +208,7 @@ const all=s=>new Promise((ok,no)=>{const r=db.transaction(s).objectStore(s).getA
 const setMeta=async(key,value)=>{try{await write('meta',s=>s.put({key,value}));meta[key]=value;render()}catch(e){toast('Could not save. Check phone storage.')}};
 async function load(){tx=(await all('tx')).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));meta=Object.fromEntries((await all('meta')).map(m=>[m.key,m.value]));render()}
 
-function row(t){return `<div class="row tx"><span class="dot ${t.type==='income'?'in':t.type==='savings'?'sav':'out'}">${ic(TI[t.type])}</span><div class="t"><b>${esc(t.description)}</b><br><small>${esc(t.category)}, ${nice(t.date)} ${t.time}${t.want?', non-essential':''}</small><br><b class="${t.type==='income'?'in':t.type==='savings'?'sav':''}">${t.type==='income'?'+':'−'}${money(t.amount)}</b></div><button data-edit="${esc(t.id)}" aria-label="Edit">${ic('edit')}</button><button data-del="${esc(t.id)}" class="bad" aria-label="Delete">${ic('del')}</button></div>`}
+function row(t){return `<div class="row tx"><span class="dot ${t.type==='income'?'in':t.type==='savings'?'sav':'out'}">${ic(TI[t.type]||'save')}</span><div class="t"><b>${esc(t.description)}</b><br><small>${esc(t.category)}, ${nice(t.date)} ${t.time}${t.type==='savings_spend'?' • paid from savings':''}${t.want?', non-essential':''}</small><br><b class="${t.type==='income'?'in':t.type==='savings'?'sav':''}">${t.type==='income'?'+':'−'}${money(t.amount)}</b></div><button data-edit="${esc(t.id)}" aria-label="Edit">${ic('edit')}</button><button data-del="${esc(t.id)}" class="bad" aria-label="Delete">${ic('del')}</button></div>`}
 
 function track(){
 const start=tx.length?tx[tx.length-1].date:'';
@@ -215,7 +217,7 @@ const d=diff(start,today()),end=add(start,29),clamp=n=>Math.max(0,Math.min(30,n)
 return{start,end,cur:clamp(d+1),done:clamp(d),items:tx.filter(t=>t.date>=start&&t.date<=end)}}
 
 function catBars(items){
-const e=items.filter(t=>t.type==='expense'),total=sum(e),m={};
+const e=items.filter(t=>t.type==='expense'||t.type==='savings_spend'),total=sum(e),m={};
 e.forEach(t=>m[t.category]=(m[t.category]||0)+t.amount);
 return total?Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="row"><span>${esc(c)}</span><b>${money(v)} <small>${Math.round(v/total*100)}%</small></b></div><div class="bar"><i style="width:${v/total*100}%"></i></div>`).join(''):empty('No expenses recorded for this period.')}
 
@@ -235,11 +237,11 @@ return `<div class="card"><h1>${title}</h1><small>${series.map(s=>`<span style="
 const big=k=>{const[a,b]=money(k).split('.');return `<div class="big">${a}<span>.${b}</span></div>`};
 function mini(t){return `<button class="mini" data-edit="${esc(t.id)}"><span class="dot">${ic(CI[t.category]||TI[t.type])}</span><span class="t">${esc(t.description)}<small class="mut">${esc(t.category)} • ${nice(t.date).replace(/ \d{4}$/,'')}</small></span><span class="${t.type==='income'?'in':''}">${t.type==='income'?'+':'−'} ${money(t.amount)}</span></button>`}
 function renderHome(){
-const sav=sum(tx,'savings'),bal=sum(tx,'income')-sum(tx,'expense')-sav,k=track(),n=tx.filter(t=>t.date===today()).length;
+const sav=sum(tx,'savings'),bal=sum(tx,'income')-regularExpenses(tx)-grossSavings(tx),k=track(),n=tx.filter(t=>t.date===today()).length;
 $('#bell').innerHTML=ic('bell')+(n?`<span class="badge">${n>9?'9+':n}</span>`:'');
 const card=(c,name,v,a,b,go)=>`<button class="wallet ${c}" ${go}><i></i><span class="stars"><span>****</span><span>****</span><span>****</span><span>${name}</span></span><span class="row"><span>Total ${name==='INCOME'?'income':'expenses'}<br><b>${money(v)}</b></span><span>${a}<br><strong>${b}</strong></span></span></button>`;
 $('#home').innerHTML=`<small>Total balance</small>${big(bal)}
-<div class="pills"><button data-new="expense">${ic('up')}Expense</button><button data-new="income">${ic('down')}Income</button><button class="round" data-go="analytics" aria-label="Analytics">${ic('grid')}</button></div>
+<div class="pills"><button data-new="expense">${ic('up')}Expense</button><button data-new="income">${ic('down')}Income</button><button data-new="savings_spend">${ic('save')}Spend savings</button><button class="round" data-go="analytics" aria-label="Analytics">${ic('grid')}</button></div>
 <div class="row"><b>My Cards</b><button data-new="savings" style="background:none">⊕ Add savings</button></div>
 <div class="cards">${card('','INCOME',sum(tx,'income'),'30 days',k.cur+'/30','data-go="analytics"')}${card('l','SPENT',sum(tx,'expense'),'Spent today',money(sum(tx.filter(t=>t.date===today()),'expense')),'data-go="analytics"')}</div>
 <div class="sheet"><div class="row"><b>Latest Transactions</b><button data-go="history" class="mut">See all</button></div>${tx.length?tx.slice(0,4).map(mini).join(''):empty('No transactions yet. Tap the green button to add one.')}</div>`}
@@ -259,7 +261,7 @@ const lm=new Date();lm.setDate(1);lm.setMonth(lm.getMonth()-1);const prev=val('e
 const monday=add(today(),-((new Date().getDay()+6)%7)),list=tx.filter(t=>range==='all'||(range==='today'?t.date===today():t.date>=monday&&t.date<=today()));
 return `<div class="top"><button class="round" data-go="home" aria-label="Back">${ic('back')}</button><h1>Analytics</h1><button class="round" data-go="data" aria-label="More">•••</button></div>
 <div class="chips">${[['all','All'],['income','Income'],['expense','Outcome'],['savings','Savings']].map(([v,l])=>`<button data-chip="${v}" class="${chip===v?'on':''}">${l}</button>`).join('')}</div>
-<small>Total balance</small>${big(sum(tx,'income')-sum(tx,'expense')-sum(tx,'savings'))}
+<small>Total balance</small>${big(sum(tx,'income')-regularExpenses(tx)-grossSavings(tx))}
 <svg class="wave" viewBox="0 0 350 175"><defs><linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${set[0][1]}" stop-opacity=".32"/><stop offset="1" stop-color="${set[0][1]}" stop-opacity="0"/></linearGradient></defs>${waves}
 <rect x="${px-13}" y="${py}" width="26" height="${175-py}" fill="url(#glow)"/><circle cx="${px}" cy="${py}" r="7" fill="${mc}" fill-opacity=".4"/><circle cx="${px}" cy="${py}" r="3.5" fill="#fff"/>
 <rect x="${bx}" y="${py-38}" width="${w}" height="24" rx="12" fill="${mc}"/><path d="M${px-4} ${py-15}h8l-4 5z" fill="${mc}"/><text x="${bx+w/2}" y="${py-22}" text-anchor="middle" font-size="12" font-weight="700" fill="#111">${label}</text></svg>
@@ -318,7 +320,7 @@ $('meta[name=theme-color]').content=meta.theme==='light'?'#eef0e9':'#0b0c0b';
 const h=new Date().getHours();$('#greet').textContent=h<12?'Good morning,':h<17?'Good afternoon,':'Good evening,';
 const c=$('#fc').value,t=$('#ft').value,cats=[...new Set([...(t?CATS[t]:Object.values(CATS).flat()),...tx.filter(x=>!t||x.type===t).map(x=>x.category)])];
 $('#fc').innerHTML='<option value="">All categories</option>'+cats.map(x=>`<option>${esc(x)}</option>`).join('');$('#fc').value=cats.includes(c)?c:'';
-const me=track(),mine=tx.filter(x=>x.type==='expense');
+const me=track(),mine=tx.filter(x=>x.type==='expense'||x.type==='savings_spend');
 $('#mestats').innerHTML=stat('Records',tx.length)+stat('Days completed',me.done+'/30')+stat('Total savings',money(sum(tx,'savings')),'sav')+stat('Top spending',esc(Object.entries(mine.reduce((m,x)=>(m[x.category]=(m[x.category]||0)+x.amount,m),{})).sort((a,b)=>b[1]-a[1])[0]?.[0]||'None yet'));
 renderHome();renderList();renderAnalytics();renderTracker()}
 
@@ -329,7 +331,7 @@ const fm=$('#form form'),f=fm.elements,n=new Date();fm.reset();editing=t||null;
 f.type.value=t?t.type:type;setCats(t&&t.category);
 f.amount.value=t?t.amount/100:'';f.description.value=t?t.description:'';f.date.value=t?t.date:today();f.date.max=today();
 f.time.value=t?t.time:pad(n.getHours())+':'+pad(n.getMinutes());f.want.checked=!!(t&&t.want);
-$('#formTitle').textContent=t?'Edit transaction':'New transaction';$('#err').textContent='';$('#save').disabled=false;$('#form').showModal()}
+$('#formTitle').textContent=t?'Edit transaction':type==='savings_spend'?'Spend from savings':type==='savings'?'Add to savings':'New transaction';$('#err').textContent='';$('#save').disabled=false;$('#form').showModal()}
 function kobo(s){s=s.replace(/[₦,\s]/g,'');const k=Math.round(+s*100);return /^\d+(\.\d{1,2})?$/.test(s)&&k>0&&k<=1e14?k:0}
 const confirmBox=(text,label)=>new Promise(ok=>{const d=$('#ask');$('#askText').textContent=text;$('#askYes').textContent=label;d.returnValue='';d.addEventListener('close',()=>ok(d.returnValue==='yes'),{once:true});d.showModal()});
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
@@ -386,7 +388,8 @@ if(!amount)return $('#err').textContent='Enter an amount above zero, with up to 
 if(!description)return $('#err').textContent='Enter a description.';
 $('#save').disabled=true;
 const t={id:editing?editing.id:Date.now().toString(36)+Math.random().toString(36).slice(2,9),type:f.type.value,amount,category:f.category.value,description,date:f.date.value,time:f.time.value.slice(0,5),want:f.type.value==='expense'&&f.want.checked};
-try{await write('tx',s=>s.put(t));$('#form').close();toast(editing?'Changes saved':'Transaction saved');await load();if(t.type==='expense')await checkBudgetAlert()}
+if(t.type==='savings_spend'&&amount>sum(tx,'savings')+(editing&&editing.type==='savings_spend'?editing.amount:0)){ $('#err').textContent='This is more than your available savings. Check your savings balance.';$('#save').disabled=false;return;}
+try{await write('tx',s=>s.put(t));$('#form').close();toast(editing?'Changes saved':'Transaction saved');await load();if(t.type==='expense'||t.type==='savings_spend')await checkBudgetAlert()}
 catch(x){$('#err').textContent='Not saved. Free some storage space and try again.';$('#save').disabled=false}});
 
 $('nav').innerHTML=[['home','home','Home'],['history','swap','Transaction'],['add'],['analytics','pie','Deposito'],['data','user','Profile']].map(([v,i,l])=>l?`<button data-go="${v}">${ic(i)}${l}</button>`:`<button class="fab" data-new="expense" aria-label="Add transaction">${ic('scan')}</button>`).join('');
@@ -407,7 +410,7 @@ async function registerAppWorker(){if(!('serviceWorker'in navigator))return;try{
 async function notifyLocal(title,body,tag){if(!('Notification'in window)||Notification.permission!=='granted')return;const options={body,tag,icon:'/icon.svg',badge:'/icon.svg'};try{const reg=await navigator.serviceWorker.ready;if(reg&&reg.showNotification)await reg.showNotification(title,options);else new Notification(title,options)}catch(e){try{new Notification(title,options)}catch(_){}}}
 async function enableNotifications(){if(!('Notification'in window)){toast('This browser does not support notifications.');return}const permission=await Notification.requestPermission();if(permission==='granted'){await write('meta',s=>s.put({key:'notifications',value:true}));meta.notifications=true;scheduleDailyReminder();toast('Notifications enabled on this device.')}else toast(permission==='denied'?'Notifications are blocked in browser settings.':'Notification permission was not granted.');$('#notificationStatus').textContent='Notification permission: '+Notification.permission+'.'}
 function scheduleDailyReminder(){clearTimeout(reminderTimer);if(!meta.notifications||!('Notification'in window)||Notification.permission!=='granted')return;const parts=(meta.reminderTime||'20:00').split(':').map(Number),now=new Date(),next=new Date();next.setHours(parts[0]??20,parts[1]??0,0,0);if(next<=now)next.setDate(next.getDate()+1);reminderTimer=setTimeout(async()=>{const todays=tx.filter(t=>t.date===today()),spent=sum(todays,'expense');await notifyLocal('ZENKI Expenses — daily check-in',todays.length?'You logged '+todays.length+' record(s) today and spent '+money(spent)+'. Review your spending.':'A quick reminder to record today’s income and expenses.','zenki-daily-'+today());scheduleDailyReminder()},Math.min(next-now,2147480000))}
-async function checkBudgetAlert(){const limit=Number(meta.monthlyBudget||0);if(!limit||!meta.notifications||!('Notification'in window)||Notification.permission!=='granted')return;const month=today().slice(0,7),spent=sum(tx.filter(t=>t.type==='expense'&&t.date.startsWith(month)),'expense');if(spent>=limit&&meta.budgetAlertMonth!==month){await write('meta',s=>s.put({key:'budgetAlertMonth',value:month}));meta.budgetAlertMonth=month;await notifyLocal('Monthly budget reached','You have recorded '+money(spent)+' in expenses against your '+money(limit)+' limit.','zenki-budget-'+month)}}
+async function checkBudgetAlert(){const limit=Number(meta.monthlyBudget||0);if(!limit||!meta.notifications||!('Notification'in window)||Notification.permission!=='granted')return;const month=today().slice(0,7),spent=sum(tx.filter(t=>(t.type==='expense'||t.type==='savings_spend')&&t.date.startsWith(month)),'expense');if(spent>=limit&&meta.budgetAlertMonth!==month){await write('meta',s=>s.put({key:'budgetAlertMonth',value:month}));meta.budgetAlertMonth=month;await notifyLocal('Monthly budget reached','You have recorded '+money(spent)+' in expenses against your '+money(limit)+' limit.','zenki-budget-'+month)}}
 </script>
 </body>
 </html>
