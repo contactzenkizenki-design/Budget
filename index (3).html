@@ -115,7 +115,7 @@ header,main{padding:10px 16px}h2{margin:18px 0 8px}
 .grid{gap:8px}.quick{gap:7px;margin:10px 0}.pills{gap:8px;margin:10px 0 15px}.chips{margin-bottom:15px}.cards{gap:10px}
 button{transition:transform .16s ease,background-color .18s ease,box-shadow .18s ease}button:active{transform:scale(.975)}
 .card:hover{box-shadow:0 8px 24px #00000012}
-.sheet{background:var(--card);color:var(--tx);--mut:var(--mut);--line:var(--line);margin-top:16px;border:1px solid var(--line);box-shadow:0 8px 24px #0000000a}
+.sheet{background:var(--card);color:var(--tx);margin-top:16px;border:1px solid var(--line);box-shadow:0 8px 24px #0000000a}
 nav{background:var(--card);color:var(--tx);border-color:var(--line)}nav button{color:var(--mut)}nav button.on{color:var(--in);box-shadow:inset 0 2px var(--in)}nav .fab,nav .fab:hover{background:var(--lime);color:#111}
 .wallet{box-shadow:0 8px 22px #00000012}.round{box-shadow:0 2px 9px #0000000b}#installBtn{color:var(--in)}
 #pwaSettings{margin-top:12px}#pwaSettings .actions{justify-content:flex-start;flex-wrap:wrap}#notificationStatus{display:block;margin-top:8px}
@@ -377,7 +377,7 @@ else if(t.id==='range'){range=t.value;renderAnalytics()}
 else if(t.id==='period'){period=t.value;renderAnalytics()}
 else if(t.id==='goal'){const v=t.value.trim(),k=kobo(v);if(v&&!k)toast('Enter a valid target amount');else setMeta('goal',k)}
 else if(t.id==='monthlyBudget'){const v=t.value.trim(),k=v?kobo(v):0;if(v&&!k)toast('Enter a valid monthly limit');else setMeta('monthlyBudget',k)}
-else if(t.id==='reminderTime'){setMeta('reminderTime',t.value||'20:00');scheduleDailyReminder()}
+else if(t.id==='reminderTime'){setMeta('reminderTime',t.value||'20:00').then(scheduleDailyReminder)}
 else if(t.id==='file'&&t.files[0]){restore(t.files[0]);t.value=''}});
 $('#q').addEventListener('input',renderList);
 $('#form form').addEventListener('submit',async e=>{
