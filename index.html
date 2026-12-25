@@ -69,7 +69,42 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:24px}
 .sheet:before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:#bbb;margin:0 auto 14px}
 .sheet button{background:none;padding-inline:0}.mini{display:flex;width:100%;gap:12px;align-items:center;text-align:left;border-radius:0;border-bottom:1px solid var(--line);padding:11px 0}
 .mini .dot{background:#8883;font-weight:800}.mini .t{flex:1;min-width:0;overflow-wrap:anywhere}.mini small{display:block;font-weight:400}
-nav{background:#fff;color:#111}nav button{color:#222}nav button.on{color:#14351c;box-shadow:inset 0 2px #14351c;border-radius:0}nav .fab,nav .fab:hover{color:#111;border-radius:50%}
+nav{background:var(--card);color:var(--tx);border:1px solid var(--line);box-shadow:0 10px 35px #0002;gap:3px;justify-content:space-around;padding:7px 9px calc(7px + env(safe-area-inset-bottom));}
+nav button{color:var(--mut);min-width:42px;min-height:42px;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:10px;border-radius:999px;transition:background .25s ease,color .25s ease,width .25s ease,transform .25s ease;}
+nav button svg{width:20px;height:20px}
+nav button.on{background:var(--lime);color:#10150b;box-shadow:0 4px 14px #b0f25a33;padding:10px 15px}
+nav .nav-label{display:none;white-space:nowrap;font-size:12px}
+nav button.on .nav-label{display:inline;animation:label-in .22s ease both}
+nav .fab,nav .fab:hover{color:#111;border-radius:50%;background:var(--lime);width:48px;height:48px;padding:0;margin-top:-24px;box-shadow:0 5px 18px #0003}
+@keyframes label-in{from{opacity:0;transform:translateX(-5px)}to{opacity:1;transform:translateX(0)}}
+.page-enter-right{animation:page-right .28s ease both}.page-enter-left{animation:page-left .28s ease both}
+@keyframes page-right{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
+@keyframes page-left{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:translateX(0)}}
+.profile-wallets{display:grid;gap:12px}
+.account-card{width:100%;min-height:158px;border-radius:22px;padding:17px 18px;color:#10130d;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:13px;box-shadow:0 8px 22px #0002;transition:transform .2s ease}
+.account-card:active{transform:scale(.985)}
+.account-card.visa{background:linear-gradient(135deg,#c8e5ff,#8bb8f3 58%,#d8e8ff)}
+.account-card.mastercard{background:linear-gradient(135deg,#292b39,#4b4d62);color:#fff}
+.account-card.verve{background:linear-gradient(135deg,#c8f1df,#6cc9a3 58%,#d9f5e7)}
+.account-top,.account-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.account-top{font-size:11px;font-weight:800;letter-spacing:.1em}
+.account-card .chip{width:31px;height:23px;border-radius:6px;border:1px solid #5558;background:linear-gradient(90deg,#fff8 30%,#7775 31% 34%,#fff7 35% 65%,#7775 66% 69%,#fff8 70%)}
+.account-id{font-size:13px;letter-spacing:.16em;opacity:.8}
+.account-card>strong{font-size:25px;letter-spacing:-.03em}
+.account-bottom small{color:inherit;opacity:.75;font-size:10px}
+.network{font-size:18px;font-style:italic;font-weight:900;letter-spacing:-.06em}
+.network.mastercard{display:flex;align-items:center}
+.network.mastercard i{width:17px;height:17px;border-radius:50%;background:#eb493f;display:block}
+.network.mastercard i+i{background:#f6ad38;margin-left:-6px;opacity:.95}
+.network.visa{font-size:22px;color:#173f85}
+.network.verve{color:#12633c;font-size:16px}
+#cardDetail{width:min(94vw,460px)}
+.detail-total{padding:18px;border-radius:18px;background:var(--soft);margin:16px 0}
+.detail-total b{display:block;font-size:30px;margin:5px 0}
+.detail-list{max-height:45vh;overflow:auto}
+#cardDetail .mini{color:#111}
+@media(min-width:720px){.profile-wallets{grid-template-columns:repeat(3,minmax(0,1fr))}.account-card{min-height:180px}nav{max-width:560px}}
+@media(prefers-reduced-motion:reduce){nav button,.account-card{transition:none}.page-enter-right,.page-enter-left{animation:none}}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .chips{display:flex;gap:7px;overflow-x:auto;margin-bottom:22px}.chips button{flex:1 0 auto;background:var(--card);padding:9px 15px}.chips button.on{background:#b0f25a;color:#111}
 .wave{display:block;width:calc(100% + 32px);margin:8px -16px 0;overflow:visible}.months{display:flex;margin:4px -10px 16px}.months button{flex:1;background:none;padding:8px 0;color:var(--mut);font-weight:400}.months button.on{color:var(--in);font-weight:700}
@@ -148,6 +183,7 @@ nav{background:var(--card);color:var(--tx);border-color:var(--line)}nav button{c
 <h2>Profile</h2>
 <div class="card me"><div class="avatar">GO</div><h1>Gbadeyanka Oluwabukunmi</h1><small>ZENKI Expenses</small></div>
 <div class="grid" id="mestats"></div>
+<h2>My account cards</h2><div class="profile-wallets" id="profileWallets"></div>
 <h2>Notifications & budget alerts</h2><div class="card" id="pwaSettings"><label>Monthly spending limit (₦)<input id="monthlyBudget" inputmode="decimal" placeholder="Optional budget limit"></label><p class="mut">Get an alert when recorded expenses reach this monthly limit.</p><label>Daily spending reminder<input id="reminderTime" type="time" value="20:00"></label><div class="actions"><button class="primary" data-act="notify">Enable notifications</button></div><small id="notificationStatus" class="mut">Notifications are optional. Your records stay on this device.</small></div>
 <h2>Your data</h2>
 <div class="card menu"><button data-act="backup">Back up records (JSON)<span>›</span></button><button data-act="restore">Restore a backup<span>›</span></button><button data-act="csv">Export to CSV<span>›</span></button><button id="themeBtn">Light or dark mode<span>›</span></button></div>
@@ -160,6 +196,7 @@ nav{background:var(--card);color:var(--tx);border-color:var(--line)}nav button{c
 <nav></nav>
 <div id="toast" role="status"></div>
 
+<dialog id="cardDetail"><div class="row"><h1 id="walletDetailTitle">Account details</h1><button type="button" data-act="closeWallet" aria-label="Close">×</button></div><div id="walletDetailBody"></div><div class="actions"><button type="button" data-act="closeWallet">Close</button></div></dialog>
 <dialog id="form"><form>
 <h1 id="formTitle"></h1>
 <label>Transaction type<select name="type"><option value="expense">Expense</option><option value="income">Income</option><option value="savings">Add to savings</option><option value="savings_spend">Spend from savings</option></select></label>
@@ -236,6 +273,26 @@ return `<div class="card"><h1>${title}</h1><small>${series.map(s=>`<span style="
 
 const big=k=>{const[a,b]=money(k).split('.');return `<div class="big">${a}<span>.${b}</span></div>`};
 function mini(t){return `<button class="mini" data-edit="${esc(t.id)}"><span class="dot">${ic(CI[t.category]||TI[t.type])}</span><span class="t">${esc(t.description)}<small class="mut">${esc(t.category)} • ${nice(t.date).replace(/ \d{4}$/,'')}</small></span><span class="${t.type==='income'?'in':''}">${t.type==='income'?'+':'−'} ${money(t.amount)}</span></button>`}
+function renderProfileWallets(){
+const specs=[
+{key:'income',name:'INCOME',brand:'VISA',id:'ZK-IN-4829-1057',amount:sum(tx,'income'),color:'visa',types:['income'],label:'Income account'},
+{key:'expense',name:'EXPENSES',brand:'Mastercard',id:'ZK-EX-7316-2048',amount:sum(tx,'expense'),color:'mastercard',types:['expense','savings_spend'],label:'Expense account'},
+{key:'savings',name:'SAVINGS',brand:'VERVE',id:'ZK-SA-5902-8164',amount:sum(tx,'savings'),color:'verve',types:['savings','savings_spend'],label:'Savings account'}
+];
+$('#profileWallets').innerHTML=specs.map(s=>`<button class="account-card ${s.color}" data-wallet="${s.key}" aria-label="Open ${s.label} details"><span class="account-top"><span>ZENKI • ${s.name}</span><span class="chip"></span></span><span class="account-id">•••• •••• •••• ${s.id.slice(-4)}</span><strong>${money(s.amount)}</strong><span class="account-bottom"><small>${s.id}</small><b class="network ${s.color}">${s.brand==='Mastercard'?'<i></i><i></i>':s.brand}</b></span></button>`).join('');
+}
+function showWalletDetails(key){
+const specs={
+income:{name:'Income',brand:'VISA',id:'ZK-IN-4829-1057',types:['income'],amount:sum(tx,'income')},
+expense:{name:'Expenses',brand:'Mastercard',id:'ZK-EX-7316-2048',types:['expense','savings_spend'],amount:sum(tx,'expense')},
+savings:{name:'Savings',brand:'VERVE',id:'ZK-SA-5902-8164',types:['savings','savings_spend'],amount:sum(tx,'savings')}
+};
+const s=specs[key];if(!s)return;
+const rows=tx.filter(t=>s.types.includes(t.type)).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,8);
+$('#walletDetailTitle').textContent=s.name+' details';
+$('#walletDetailBody').innerHTML=`<div class="detail-total"><small>Current ${s.name.toLowerCase()} total</small><b>${money(s.amount)}</b><small>Account ID: ${s.id}</small></div><h3>Latest transaction history</h3><div class="detail-list">${rows.length?rows.map(t=>mini(t)).join(''):'<p class="empty">No transactions recorded for this card yet.</p>'}</div>`;
+$('#cardDetail').showModal();
+}
 function renderHome(){
 const sav=sum(tx,'savings'),bal=sum(tx,'income')-regularExpenses(tx)-grossSavings(tx),k=track(),n=tx.filter(t=>t.date===today()).length;
 $('#bell').innerHTML=ic('bell')+(n?`<span class="badge">${n>9?'9+':n}</span>`:'');
@@ -322,9 +379,9 @@ const c=$('#fc').value,t=$('#ft').value,cats=[...new Set([...(t?CATS[t]:Object.v
 $('#fc').innerHTML='<option value="">All categories</option>'+cats.map(x=>`<option>${esc(x)}</option>`).join('');$('#fc').value=cats.includes(c)?c:'';
 const me=track(),mine=tx.filter(x=>x.type==='expense'||x.type==='savings_spend');
 $('#mestats').innerHTML=stat('Records',tx.length)+stat('Days completed',me.done+'/30')+stat('Total savings',money(sum(tx,'savings')),'sav')+stat('Top spending',esc(Object.entries(mine.reduce((m,x)=>(m[x.category]=(m[x.category]||0)+x.amount,m),{})).sort((a,b)=>b[1]-a[1])[0]?.[0]||'None yet'));
-renderHome();renderList();renderAnalytics();renderTracker()}
+renderHome();renderList();renderAnalytics();renderTracker();renderProfileWallets()}
 
-function go(v){view=v;$$('main section').forEach(s=>s.hidden=s.id!==v&&!(v==='analytics'&&s.id==='tracker'));$$('nav [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v));$('header').hidden=v!=='home';document.body.classList.toggle('h',v==='home');scrollTo(0,0)}
+function go(v){const order=['home','history','analytics','data'],old=order.indexOf(view),next=order.indexOf(v);view=v;$('main section').forEach(s=>s.hidden=s.id!==v&&!(v==='analytics'&&s.id==='tracker'));$('nav [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===v));$('header').hidden=v!=='home';document.body.classList.toggle('h',v==='home');const active=$(`nav [data-go="${v}"]`);if(active)active.setAttribute('aria-current','page');$('nav [data-go]').filter(b=>b!==active).forEach(b=>b.removeAttribute('aria-current'));const shown=$(`main section#${v}`);if(shown){shown.classList.remove('page-enter-left','page-enter-right');void shown.offsetWidth;shown.classList.add(next>=0&&old>=0&&next<old?'page-enter-left':'page-enter-right')}scrollTo({top:0,behavior:'smooth'})}
 function setCats(c){const f=$('#form form').elements,list=CATS[f.type.value];f.category.innerHTML=(c&&!list.includes(c)?[c,...list]:list).map(x=>`<option>${esc(x)}</option>`).join('');if(c)f.category.value=c;$('#wantRow').hidden=f.type.value!=='expense'}
 function openForm(type,t){
 const fm=$('#form form'),f=fm.elements,n=new Date();fm.reset();editing=t||null;
@@ -347,6 +404,7 @@ await write('meta',s=>{if(/^\d{4}-\d\d-\d\d$/.test(m.start))s.put({key:'start',v
 await load();toast('Backup restored')}catch(e){toast('Restore failed. Choose a valid ZENKI backup file.')}}
 
 const actions={
+closeWallet:()=>$('#cardDetail').close(),
 close:()=>$('#form').close(),
 notify:()=>enableNotifications(),
 restore:()=>$('#file').click(),
@@ -358,7 +416,8 @@ download(`zenki-expenses-${today()}.csv`,'\ufeff'+[['Date','Time','Type','Catego
 document.addEventListener('click',async e=>{
 const info=e.target.closest('[data-info]');if(info){info.closest('.card').querySelector('.read').textContent=info.dataset.info;return}
 const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-if(d.chip){chip=d.chip;renderAnalytics()}
+if(d.wallet){showWalletDetails(d.wallet)}
+else if(d.chip){chip=d.chip;renderAnalytics()}
 else if(d.month){month=+d.month;renderAnalytics()}
 else if(d.more)$('#more').scrollIntoView({behavior:'smooth'});
 else if(b.id==='bell'){const a=tx.filter(t=>t.date===today());toast(`Today: ${a.length} records, ${money(sum(a,'expense'))} spent`)}
@@ -392,8 +451,11 @@ if(t.type==='savings_spend'&&amount>sum(tx,'savings')+(editing&&editing.type==='
 try{await write('tx',s=>s.put(t));$('#form').close();toast(editing?'Changes saved':'Transaction saved');await load();if(t.type==='expense'||t.type==='savings_spend')await checkBudgetAlert()}
 catch(x){$('#err').textContent='Not saved. Free some storage space and try again.';$('#save').disabled=false}});
 
-$('nav').innerHTML=[['home','home','Home'],['history','swap','Transaction'],['add'],['analytics','pie','Deposito'],['data','user','Profile']].map(([v,i,l])=>l?`<button data-go="${v}">${ic(i)}${l}</button>`:`<button class="fab" data-new="expense" aria-label="Add transaction">${ic('scan')}</button>`).join('');
+$('nav').innerHTML=[['home','home','Home'],['history','swap','History'],['add'],['analytics','pie','Analytics'],['data','user','Profile']].map(([v,i,l])=>l?`<button data-go="${v}" aria-label="${l}">${ic(i)}<span class="nav-label">${l}</span></button>`:`<button class="fab" data-new="expense" aria-label="Add transaction">${ic('scan')}</button>`).join('');
 go('home');
+let swipeStart=null;
+document.querySelector('main').addEventListener('touchstart',e=>{if(e.touches.length===1)swipeStart={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
+document.querySelector('main').addEventListener('touchend',e=>{if(!swipeStart)return;const dx=e.changedTouches[0].clientX-swipeStart.x,dy=e.changedTouches[0].clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)<85||Math.abs(dx)<Math.abs(dy)*1.25)return;const pages=['home','history','analytics','data'],at=pages.indexOf(view);if(at<0)return;const next=pages[at+(dx<0?1:-1)];if(next)go(next)},{passive:true});
 $('#splash').onclick=e=>e.currentTarget.remove();setTimeout(()=>$('#splash')?.remove(),6600);
 (async()=>{try{
 db=await openDB();await load();registerAppWorker();scheduleDailyReminder();
