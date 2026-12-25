@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0c0b">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>ZENKI Expenses</title>
 <style>
 :root{color-scheme:dark;--bg:#0b0c0b;--card:#191b19;--soft:#252825;--tx:#f5f7f2;--mut:#979d93;--line:#2c2f2b;--lime:#b0f25a;--lav:#b9b7fc;--in:#b0f25a;--out:#b9b7fc;--sav:#6fd8d0;--bad:#ff7b72}
@@ -105,13 +109,25 @@ button:active{transform:scale(.96)}.wave>path[fill=none]{stroke-dasharray:900;an
 @keyframes bounce{35%{transform:translateY(-70px)}65%{transform:none}82%{transform:translateY(-24px)}}
 @keyframes gone{to{opacity:0}}@keyframes pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}@keyframes swipe{to{transform:translateX(100%);visibility:hidden}}
 @media(prefers-reduced-motion:reduce){#splash{display:none}main *{animation:none!important}}
+/* ZENKI polish: compact rhythm, soft depth, restrained motion */
+header,main{padding:10px 16px}h2{margin:18px 0 8px}
+.card{padding:14px;border-radius:19px;margin-bottom:10px;box-shadow:0 5px 18px #0000000b;transition:transform .18s ease,box-shadow .18s ease}
+.grid{gap:8px}.quick{gap:7px;margin:10px 0}.pills{gap:8px;margin:10px 0 15px}.chips{margin-bottom:15px}.cards{gap:10px}
+button{transition:transform .16s ease,background-color .18s ease,box-shadow .18s ease}button:active{transform:scale(.975)}
+.card:hover{box-shadow:0 8px 24px #00000012}
+.sheet{background:var(--card);color:var(--tx);--mut:var(--mut);--line:var(--line);margin-top:16px;border:1px solid var(--line);box-shadow:0 8px 24px #0000000a}
+nav{background:var(--card);color:var(--tx);border-color:var(--line)}nav button{color:var(--mut)}nav button.on{color:var(--in);box-shadow:inset 0 2px var(--in)}nav .fab,nav .fab:hover{background:var(--lime);color:#111}
+.wallet{box-shadow:0 8px 22px #00000012}.round{box-shadow:0 2px 9px #0000000b}#installBtn{color:var(--in)}
+#pwaSettings{margin-top:12px}#pwaSettings .actions{justify-content:flex-start;flex-wrap:wrap}#notificationStatus{display:block;margin-top:8px}
+@media(min-width:720px){header,main{padding:14px 20px}.card{padding:16px}.grid{gap:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="ball"></div><div class="coin">₦</div></div>
 <header>
 <div><small id="greet"></small><h1>Gbadeyanka Oluwabukunmi</h1></div>
-<button class="round" id="bell" aria-label="Today's summary"></button>
+<div class="row" style="gap:7px"><button class="round" id="installBtn" aria-label="Install ZENKI Expenses" title="Install app">↓</button><button class="round" id="bell" aria-label="Today's summary"></button></div>
 </header>
 <main>
 <section id="home"></section>
@@ -132,6 +148,7 @@ button:active{transform:scale(.96)}.wave>path[fill=none]{stroke-dasharray:900;an
 <h2>Profile</h2>
 <div class="card me"><div class="avatar">GO</div><h1>Gbadeyanka Oluwabukunmi</h1><small>ZENKI Expenses</small></div>
 <div class="grid" id="mestats"></div>
+<h2>Notifications & budget alerts</h2><div class="card" id="pwaSettings"><label>Monthly spending limit (₦)<input id="monthlyBudget" inputmode="decimal" placeholder="Optional budget limit"></label><p class="mut">Get an alert when recorded expenses reach this monthly limit.</p><label>Daily spending reminder<input id="reminderTime" type="time" value="20:00"></label><div class="actions"><button class="primary" data-act="notify">Enable notifications</button></div><small id="notificationStatus" class="mut">Notifications are optional. Your records stay on this device.</small></div>
 <h2>Your data</h2>
 <div class="card menu"><button data-act="backup">Back up records (JSON)<span>›</span></button><button data-act="restore">Restore a backup<span>›</span></button><button data-act="csv">Export to CSV<span>›</span></button><button id="themeBtn">Light or dark mode<span>›</span></button></div>
 <input type="file" id="file" accept=".json,application/json" hidden>
@@ -294,6 +311,9 @@ ${goal?`<div class="bar"><i style="width:${Math.min(100,saved/goal*100)}%"></i><
 
 function render(){
 document.documentElement.dataset.theme=meta.theme||'dark';
+$('#monthlyBudget').value=meta.monthlyBudget?meta.monthlyBudget/100:'';
+$('#reminderTime').value=meta.reminderTime||'20:00';
+$('#notificationStatus').textContent='Notification permission: '+(('Notification' in window)?Notification.permission:'not supported in this browser')+'.';
 $('meta[name=theme-color]').content=meta.theme==='light'?'#eef0e9':'#0b0c0b';
 const h=new Date().getHours();$('#greet').textContent=h<12?'Good morning,':h<17?'Good afternoon,':'Good evening,';
 const c=$('#fc').value,t=$('#ft').value,cats=[...new Set([...(t?CATS[t]:Object.values(CATS).flat()),...tx.filter(x=>!t||x.type===t).map(x=>x.category)])];
@@ -326,6 +346,7 @@ await load();toast('Backup restored')}catch(e){toast('Restore failed. Choose a v
 
 const actions={
 close:()=>$('#form').close(),
+notify:()=>enableNotifications(),
 restore:()=>$('#file').click(),
 backup:()=>{download(`zenki-backup-${today()}.json`,JSON.stringify({app:'ZENKI Expenses',version:1,exported:new Date().toISOString(),transactions:tx,settings:meta},null,1),'application/json');toast('Backup download started')},
 csv:()=>{if(!tx.length)return toast('No records to export yet');
@@ -355,6 +376,8 @@ else if(['fc','from','to'].includes(t.id))renderList();
 else if(t.id==='range'){range=t.value;renderAnalytics()}
 else if(t.id==='period'){period=t.value;renderAnalytics()}
 else if(t.id==='goal'){const v=t.value.trim(),k=kobo(v);if(v&&!k)toast('Enter a valid target amount');else setMeta('goal',k)}
+else if(t.id==='monthlyBudget'){const v=t.value.trim(),k=v?kobo(v):0;if(v&&!k)toast('Enter a valid monthly limit');else setMeta('monthlyBudget',k)}
+else if(t.id==='reminderTime'){setMeta('reminderTime',t.value||'20:00');scheduleDailyReminder()}
 else if(t.id==='file'&&t.files[0]){restore(t.files[0]);t.value=''}});
 $('#q').addEventListener('input',renderList);
 $('#form form').addEventListener('submit',async e=>{
@@ -363,18 +386,28 @@ if(!amount)return $('#err').textContent='Enter an amount above zero, with up to 
 if(!description)return $('#err').textContent='Enter a description.';
 $('#save').disabled=true;
 const t={id:editing?editing.id:Date.now().toString(36)+Math.random().toString(36).slice(2,9),type:f.type.value,amount,category:f.category.value,description,date:f.date.value,time:f.time.value.slice(0,5),want:f.type.value==='expense'&&f.want.checked};
-try{await write('tx',s=>s.put(t));$('#form').close();toast(editing?'Changes saved':'Transaction saved');await load()}
+try{await write('tx',s=>s.put(t));$('#form').close();toast(editing?'Changes saved':'Transaction saved');await load();if(t.type==='expense')await checkBudgetAlert()}
 catch(x){$('#err').textContent='Not saved. Free some storage space and try again.';$('#save').disabled=false}});
 
 $('nav').innerHTML=[['home','home','Home'],['history','swap','Transaction'],['add'],['analytics','pie','Deposito'],['data','user','Profile']].map(([v,i,l])=>l?`<button data-go="${v}">${ic(i)}${l}</button>`:`<button class="fab" data-new="expense" aria-label="Add transaction">${ic('scan')}</button>`).join('');
 go('home');
 $('#splash').onclick=e=>e.currentTarget.remove();setTimeout(()=>$('#splash')?.remove(),6600);
 (async()=>{try{
-db=await openDB();await load();
+db=await openDB();await load();registerAppWorker();scheduleDailyReminder();
 const kept=navigator.storage&&navigator.storage.persist?await navigator.storage.persist():false;
 $('#store').textContent=kept?'The browser has granted protected storage.':'The browser has not guaranteed protected storage. Keep regular backups.';
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()})
 }catch(e){$('#home').innerHTML=empty('The database could not open, so nothing can be saved. Leave private browsing, or open this app in Chrome from a hosted address.');$('nav').hidden=true}})();
+/* PWA install, offline cache and device-local notifications */
+let installPrompt=null,reminderTimer=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
+$('#installBtn').addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null}else toast(/iphone|ipad|ipod/i.test(navigator.userAgent)?'On iPhone: Share → Add to Home Screen.':'Open your browser menu and choose Install app or Add to Home screen.')});
+window.addEventListener('appinstalled',()=>toast('ZENKI Expenses installed.'));
+async function registerAppWorker(){if(!('serviceWorker'in navigator))return;try{await navigator.serviceWorker.register('/sw.js',{scope:'/'});await navigator.serviceWorker.ready;$('#store').textContent='Offline mode is ready. Your transactions are stored on this device.'}catch(e){$('#store').textContent='Offline setup could not finish. Open the app online once, then reload.'}}
+async function notifyLocal(title,body,tag){if(!('Notification'in window)||Notification.permission!=='granted')return;const options={body,tag,icon:'/icon.svg',badge:'/icon.svg'};try{const reg=await navigator.serviceWorker.ready;if(reg&&reg.showNotification)await reg.showNotification(title,options);else new Notification(title,options)}catch(e){try{new Notification(title,options)}catch(_){}}}
+async function enableNotifications(){if(!('Notification'in window)){toast('This browser does not support notifications.');return}const permission=await Notification.requestPermission();if(permission==='granted'){await write('meta',s=>s.put({key:'notifications',value:true}));meta.notifications=true;scheduleDailyReminder();toast('Notifications enabled on this device.')}else toast(permission==='denied'?'Notifications are blocked in browser settings.':'Notification permission was not granted.');$('#notificationStatus').textContent='Notification permission: '+Notification.permission+'.'}
+function scheduleDailyReminder(){clearTimeout(reminderTimer);if(!meta.notifications||!('Notification'in window)||Notification.permission!=='granted')return;const parts=(meta.reminderTime||'20:00').split(':').map(Number),now=new Date(),next=new Date();next.setHours(parts[0]??20,parts[1]??0,0,0);if(next<=now)next.setDate(next.getDate()+1);reminderTimer=setTimeout(async()=>{const todays=tx.filter(t=>t.date===today()),spent=sum(todays,'expense');await notifyLocal('ZENKI Expenses — daily check-in',todays.length?'You logged '+todays.length+' record(s) today and spent '+money(spent)+'. Review your spending.':'A quick reminder to record today’s income and expenses.','zenki-daily-'+today());scheduleDailyReminder()},Math.min(next-now,2147480000))}
+async function checkBudgetAlert(){const limit=Number(meta.monthlyBudget||0);if(!limit||!meta.notifications||!('Notification'in window)||Notification.permission!=='granted')return;const month=today().slice(0,7),spent=sum(tx.filter(t=>t.type==='expense'&&t.date.startsWith(month)),'expense');if(spent>=limit&&meta.budgetAlertMonth!==month){await write('meta',s=>s.put({key:'budgetAlertMonth',value:month}));meta.budgetAlertMonth=month;await notifyLocal('Monthly budget reached','You have recorded '+money(spent)+' in expenses against your '+money(limit)+' limit.','zenki-budget-'+month)}}
 </script>
 </body>
 </html>
