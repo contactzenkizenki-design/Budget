@@ -511,6 +511,28 @@ nav button svg{width:19px;height:19px}nav button .nav-label{display:inline!impor
 nav .fab,nav .fab:hover{position:relative!important;flex:0 0 49px!important;width:49px!important;min-width:49px!important;height:49px!important;min-height:49px!important;margin:-20px 2px 0!important;padding:0!important;border-radius:50%!important;background:#4ade80!important;color:#fff!important;box-shadow:0 5px 15px #4ade8055!important;display:grid!important;place-items:center!important}
 nav .fab svg{width:22px;height:22px}@media(max-width:360px){main{padding-left:15px;padding-right:15px}.home-greeting h2{font-size:18px}.budget-card{flex-basis:88%}}
 
+/* User-approved Zenki Budget visual direction: light fintech dashboard */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#F8F9FA;--card:#FFFFFF;--soft:#F3F4F6;--tx:#1A1A1A;--mut:#6B7280;--line:#E5E7EB;--lime:#4ADE80;--lav:#A78BFA;--in:#22C55E;--out:#EF4444;--sav:#F59E0B}
+body{background:#F8F9FA;color:#1A1A1A;font-family:Inter,system-ui,-apple-system,sans-serif}
+header,main{max-width:480px}
+.home-greeting{margin-bottom:22px}
+.home-greeting>div small{font-size:12px;letter-spacing:0;text-transform:none;color:#6B7280}
+.home-greeting h2{font-size:22px;font-weight:700;letter-spacing:-.5px;color:#1A1A1A}
+.balance-panel{background:#fff;border:1px solid #E5E7EB;border-radius:20px;padding:19px;margin-bottom:22px;box-shadow:0 1px 3px #00000008}
+.balance-caption small{font-size:12px;color:#6B7280;letter-spacing:.02em}
+.balance-panel .big{font-size:clamp(32px,9vw,40px);font-weight:800;letter-spacing:-1.5px;color:#1A1A1A}
+.home-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:18px}
+.home-actions button{background:#F8F9FA;border:1px solid #E5E7EB;border-radius:13px;color:#242830;padding:11px 5px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px}
+.section-head{margin:20px 0 12px}
+.section-head b{font-size:16px}
+.budget-card{min-height:166px;border-radius:20px;padding:20px;box-shadow:0 8px 18px #00000012}
+.budget-card.green{background:linear-gradient(135deg,#4ADE80 0%,#22C55E 100%)}
+.budget-card.purple{background:linear-gradient(135deg,#A78BFA 0%,#8B5CF6 100%)}
+.sheet{border-radius:20px;margin:12px -4px 0;padding:12px 15px 16px}
+.sheet .mini{padding:12px 0}
+nav{background:#fff!important}
+@media(max-width:360px){.home-greeting h2{font-size:19px}.budget-card{flex-basis:88%}}
 </style>
 </head>
 <body>
@@ -649,17 +671,20 @@ $('#walletDetailBody').innerHTML=`<div class="detail-total"><small>Current ${s.n
 $('#cardDetail').showModal();
 }
 function renderHome(){
-const bal=sum(tx,'income')-regularExpenses(tx)-grossSavings(tx);
-const n=tx.filter(t=>t.date===today()).length;
-$('#bell').innerHTML=ic('bell')+(n?`<span class="badge">${n>9?'9+':n}</span>`:'');
-$('#home').innerHTML=`<div class="home-greeting"><div><small>${new Date().getHours()<12?'GOOD MORNING':new Date().getHours()<17?'GOOD AFTERNOON':'GOOD EVENING'}</small><h2>Gbadeyanka Oluwabukunmi</h2></div><button class="round" id="bell" aria-label="Today’s summary">${ic('bell')}</button></div>
-<div class="balance-panel"><div class="balance-caption"><small>TOTAL BALANCE</small><span class="balance-live"><i></i> AVAILABLE</span></div>${big(bal)}<div class="home-actions"><button data-new="expense">${ic('up')}<span>Transfer</span></button><button data-new="income">${ic('down')}<span>Request</span></button><button data-go="data">${ic('grid')}<span>More</span></button></div></div>
+const available=sum(tx,'income')-regularExpenses(tx)-grossSavings(tx);
+const savings=sum(tx,'savings');
+const recent=[...tx].sort((a,b)=>(b.date+' '+(b.time||'' )).localeCompare(a.date+' '+(a.time||''))).slice(0,5);
+const hour=new Date().getHours();
+const greeting=hour<12?'Good Morning,':hour<17?'Good Afternoon,':'Good Evening,';
+$('#bell').innerHTML=ic('bell')+(tx.filter(t=>t.date===today()).length?'<span class="badge">'+Math.min(9,tx.filter(t=>t.date===today()).length)+'</span>':'');
+$('#home').innerHTML=`<div class="home-greeting"><div><small>${greeting}</small><h2>Gbadeyanka Oluwabukunmi</h2></div><button class="round" id="bell" aria-label="Today’s summary">${ic('bell')}</button></div>
+<div class="balance-panel"><div class="balance-caption"><small>TOTAL BALANCE</small><span class="balance-live"><i></i> AVAILABLE</span></div>${big(available)}<div class="home-actions"><button data-new="expense">${ic('up')}<span>Transfer</span></button><button data-new="income">${ic('down')}<span>Request</span></button><button data-go="data">${ic('grid')}<span>More</span></button></div></div>
 <div class="section-head"><b>My Cards</b><button data-new="savings">＋ Add</button></div>
 <div class="cards" id="cardsCarousel">
-<button class="budget-card green" data-go="analytics"><span class="card-chip"></span><span class="card-number">•••• •••• •••• 1057</span><span class="card-details"><span><small>INCOME TOTAL</small><b>${money(sum(tx,'income'))}</b></span><span><small>ACCOUNT</small><b>VISA</b></span></span></button>
-<button class="budget-card purple" data-go="data"><span class="card-chip"></span><span class="card-number">•••• •••• •••• 8164</span><span class="card-details"><span><small>SAVINGS BALANCE</small><b>${money(sum(tx,'savings'))}</b></span><span><small>ACCOUNT</small><b>VERVE</b></span></span></button>
+<button class="budget-card green" data-go="analytics" aria-label="Available balance account"><span class="card-chip"></span><span class="card-number">•••• •••• •••• 3281</span><span class="card-details"><span><small>AVAILABLE BALANCE</small><b>${money(available)}</b></span><span><small>ACCOUNT</small><b>ZENKI</b></span></span></button>
+<button class="budget-card purple" data-go="data" aria-label="Savings account"><span class="card-chip"></span><span class="card-number">•••• •••• •••• 7742</span><span class="card-details"><span><small>SAVINGS BALANCE</small><b>${money(savings)}</b></span><span><small>ACCOUNT</small><b>SAVINGS</b></span></span></button>
 </div>
-<div class="sheet"><div class="sheet-head"><span><b>Latest Transactions</b><small>Recent activity</small></span><button data-go="history">See all</button></div>${tx.length?tx.slice(0,5).map(mini).join(''):empty('No transactions yet. Tap the green button to add one.')}</div>`
+<div class="sheet"><div class="sheet-head"><span><b>Latest Transactions</b><small>Recent activity</small></span><button data-go="history">See all</button></div>${recent.length?recent.map(mini).join(''):empty('No transactions yet. Tap the green button to add one.')}</div>`;
 }
 
 let chip='all',month=6,range='today';
