@@ -664,6 +664,78 @@ footer{font-size:10px!important;color:#9AA2AC!important;padding:20px 0}
 @media(max-width:360px){.home-greeting h2{font-size:18px!important}.budget-card{flex-basis:88%!important}.graph-balance{font-size:24px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
+
+/* Reference design adaptation — keeps the existing IndexedDB app and its features intact. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+:root{--bg:#F8F9FA;--card:#FFFFFF;--soft:#F3F4F6;--tx:#1A1A1A;--mut:#6B7280;--line:#E5E7EB;--in:#22C55E;--out:#A78BFA;--sav:#F59E0B;--lime:#4ADE80}
+[data-theme=dark]{--bg:#F8F9FA;--card:#FFFFFF;--soft:#F3F4F6;--tx:#1A1A1A;--mut:#6B7280;--line:#E5E7EB;--in:#22C55E;--out:#A78BFA;--sav:#F59E0B;--lime:#4ADE80;color-scheme:light}
+*{font-family:Inter,system-ui,sans-serif}
+body{background:#F8F9FA;color:#1A1A1A}
+header{display:none}
+main{max-width:480px;padding:20px 20px 28px}
+main>section{padding:0}
+h2{font-size:1.05rem;font-weight:700;margin:24px 0 14px}
+.card{background:#fff;border:1px solid #eef0f2;border-radius:20px;box-shadow:0 1px 3px #00000008}
+.reference-header{display:flex;align-items:center;justify-content:space-between;margin:8px 0 24px}
+.greeting{font-size:.9rem;color:#6B7280;margin-bottom:4px}
+.user-name{font-size:1.25rem;font-weight:700;color:#1A1A1A;letter-spacing:-.035em}
+.icon-btn{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid #E5E7EB;display:grid;place-items:center;box-shadow:0 1px 2px #00000008;color:#1A1A1A}
+.reference-balance{margin-bottom:22px}
+.balance-label{font-size:.85rem;color:#6B7280;margin-bottom:6px}
+.big{font-size:clamp(32px,9vw,42px);font-weight:800;color:#1A1A1A;letter-spacing:-.045em;line-height:1.15}
+.big span{font-size:.65em;color:#1A1A1A;font-weight:600}
+.reference-actions{display:flex;gap:10px;margin:0 0 27px}
+.action-pill{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 8px;border:1px solid #E5E7EB;border-radius:50px;background:#fff;color:#1A1A1A;font-size:.8rem;font-weight:600;white-space:nowrap;box-shadow:0 1px 2px #00000008}
+.action-pill svg{width:16px;height:16px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 13px}
+.section-head>b{font-size:1.05rem;font-weight:700}
+.section-head>button,.sheet-head>button{background:none;color:#22C55E;padding:5px 0;font-size:.83rem;font-weight:600}
+.reference-cards{gap:14px;margin:0 -20px 24px;padding:0 20px 10px;scroll-snap-type:x mandatory}
+.reference-cards .budget-card{flex:0 0 280px;min-width:280px;min-height:170px;border-radius:20px;padding:20px;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:12px;box-shadow:0 8px 18px #00000012;scroll-snap-align:start}
+.reference-cards .budget-card.green{background:linear-gradient(135deg,#4ADE80,#22C55E)}
+.reference-cards .budget-card.purple{background:linear-gradient(135deg,#A78BFA,#8B5CF6)}
+.reference-cards .budget-card.blue{background:linear-gradient(135deg,#60A5FA,#3B82F6)}
+.reference-cards .card-chip{width:35px;height:26px;border-radius:6px;background:#ffffff55}
+.reference-cards .card-number{font-size:1rem;font-weight:600;letter-spacing:2px}
+.reference-cards .card-details{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.reference-cards .card-details span{display:flex;flex-direction:column;gap:4px}
+.reference-cards .card-details small{font-size:.7rem;color:#ffffffd9}
+.reference-cards .card-details b{font-size:.95rem;color:#fff}
+.reference-transactions{background:#fff;color:#1A1A1A;margin:0 -8px;padding:8px 16px 12px;border-radius:20px;box-shadow:0 1px 3px #00000008}
+.reference-transactions:before{display:none}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;margin:4px 0 8px}
+.sheet-head>span{display:flex;flex-direction:column;gap:3px}
+.sheet-head b{font-size:1.02rem}
+.sheet-head small{font-size:.75rem;color:#9CA3AF}
+.mini{gap:12px;padding:12px 0;border-bottom:1px solid #E5E7EB;color:#1A1A1A}
+.mini .dot{width:42px;height:42px;background:#F3F4F6;color:#6B7280}
+.mini .t{font-size:.9rem;font-weight:600}
+.mini .t small{font-size:.72rem;color:#9CA3AF}
+.mini>span:last-child{font-size:.88rem;font-weight:700;white-space:nowrap}
+#analytics .page-heading{margin:8px 0 20px}
+#analytics .page-heading h1{font-size:1.35rem}
+#analytics .chips{gap:8px}
+#analytics .chips button{background:#fff;border:1px solid #E5E7EB;color:#374151}
+#analytics .chips button.on{background:#4ADE80;border-color:#4ADE80;color:#fff}
+#analytics .analytics-graph{background:#fff;border:1px solid #eef0f2;box-shadow:0 1px 3px #00000008}
+#analytics .graph-balance{color:#1A1A1A}
+#analytics .sum .card{border:1px solid #eef0f2;box-shadow:0 1px 3px #00000008}
+#analytics .banner{box-shadow:none}
+#analytics .analytics-transactions{background:#fff}
+#history>h2,#tracker>h2,#data>h2{color:#1A1A1A}
+#history .filters,#data .card,#tracker .card{background:#fff;color:#1A1A1A}
+#data .me{padding:26px 18px}
+#data .menu button{color:#1A1A1A}
+nav{background:#fff;border:1px solid #E5E7EB;box-shadow:0 -4px 16px #0000000a;color:#1A1A1A}
+nav button{color:#9CA3AF}
+nav button.on{background:#4ADE80;color:#fff;box-shadow:none}
+nav .fab,nav .fab:hover{background:#4ADE80;color:#fff;box-shadow:0 4px 12px #4ADE8055}
+dialog{background:#fff;color:#1A1A1A}
+input,select{background:#F8F9FA;color:#1A1A1A;border-color:#E5E7EB}
+button{transition:transform .15s ease,background .15s ease}
+button:active{transform:scale(.98)}
+@media(max-width:380px){main{padding-inline:16px}.reference-cards{margin-inline:-16px;padding-inline:16px}.user-name{font-size:1.1rem}.action-pill{font-size:.74rem;gap:5px}}
+
 </style>
 </head>
 <body>
@@ -804,18 +876,19 @@ $('#cardDetail').showModal();
 function renderHome(){
 const available=sum(tx,'income')-regularExpenses(tx)-grossSavings(tx);
 const savings=sum(tx,'savings');
-const recent=[...tx].sort((a,b)=>(b.date+' '+(b.time||'' )).localeCompare(a.date+' '+(a.time||''))).slice(0,5);
+const recent=[...tx].sort((a,b)=>(b.date+' '+(b.time||'')).localeCompare(a.date+' '+(a.time||''))).slice(0,5);
 const hour=new Date().getHours();
 const greeting=hour<12?'Good Morning,':hour<17?'Good Afternoon,':'Good Evening,';
 $('#bell').innerHTML=ic('bell')+(tx.filter(t=>t.date===today()).length?'<span class="badge">'+Math.min(9,tx.filter(t=>t.date===today()).length)+'</span>':'');
-$('#home').innerHTML=`<div class="home-greeting"><div><small>${greeting}</small><h2>Gbadeyanka Oluwabukunmi</h2></div><button class="round" id="bell" aria-label="Today’s summary">${ic('bell')}</button></div>
-<div class="balance-panel"><div class="balance-caption"><small>TOTAL BALANCE</small><span class="balance-live"><i></i> AVAILABLE</span></div>${big(available)}<div class="home-actions"><button data-new="expense">${ic('up')}<span>Transfer</span></button><button data-new="income">${ic('down')}<span>Request</span></button><button data-go="data">${ic('grid')}<span>More</span></button></div></div>
+$('#home').innerHTML=`<div class="reference-header"><div><div class="greeting">${greeting}</div><div class="user-name">Gbadeyanka Oluwabukunmi</div></div><button class="icon-btn" id="bell" aria-label="Today’s summary">${ic('bell')}</button></div>
+<div class="reference-balance"><div class="balance-label">Total balance</div>${big(available)}</div>
+<div class="reference-actions"><button class="action-pill" data-new="expense">${ic('up')} Transfer</button><button class="action-pill" data-new="income">${ic('down')} Request</button><button class="action-pill" data-go="data">${ic('grid')} More</button></div>
 <div class="section-head"><b>My Cards</b><button data-new="savings">＋ Add</button></div>
-<div class="cards" id="cardsCarousel">
-<button class="budget-card green" data-go="analytics" aria-label="Available balance account"><span class="card-chip"></span><span class="card-number">•••• •••• •••• 3281</span><span class="card-details"><span><small>AVAILABLE BALANCE</small><b>${money(available)}</b></span><span><small>ACCOUNT</small><b>ZENKI</b></span></span></button>
-<button class="budget-card purple" data-go="data" aria-label="Savings account"><span class="card-chip"></span><span class="card-number">•••• •••• •••• 7742</span><span class="card-details"><span><small>SAVINGS BALANCE</small><b>${money(savings)}</b></span><span><small>ACCOUNT</small><b>SAVINGS</b></span></span></button>
+<div class="cards reference-cards" id="cardsCarousel">
+<button class="budget-card green" data-go="analytics" aria-label="Available balance account"><span class="card-chip"></span><span class="card-number">•••• •••• •••• 3281</span><span class="card-details"><span><small>Balance</small><b>${money(available)}</b></span><span><small>Account</small><b>ZENKI</b></span></span></button>
+<button class="budget-card purple" data-go="data" aria-label="Savings account"><span class="card-chip"></span><span class="card-number">•••• •••• •••• 7742</span><span class="card-details"><span><small>Savings</small><b>${money(savings)}</b></span><span><small>Account</small><b>SAVINGS</b></span></span></button>
 </div>
-<div class="sheet"><div class="sheet-head"><span><b>Latest Transactions</b><small>Recent activity</small></span><button data-go="history">See all</button></div>${recent.length?recent.map(mini).join(''):empty('No transactions yet. Tap the green button to add one.')}</div>`;
+<div class="sheet reference-transactions"><div class="sheet-head"><span><b>Latest Transactions</b><small>Recent activity</small></span><button data-go="history">See all</button></div>${recent.length?recent.map(mini).join(''):empty('No transactions yet. Tap the green button to add one.')}</div>`;
 }
 
 let chip='all',month=6,range='today';
