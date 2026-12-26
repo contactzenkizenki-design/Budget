@@ -468,6 +468,49 @@ nav .fab svg{width:23px;height:23px}
 
 
 header #bell{display:none!important}header #installBtn{display:grid!important;place-items:center}
+
+/* New light fintech design; transaction logic and IndexedDB storage are intentionally untouched */
+:root{color-scheme:light;--bg:#f8f9fa;--card:#fff;--soft:#f3f4f6;--tx:#17191d;--mut:#737b87;--line:#e5e7eb;--lime:#4ade80;--in:#22c55e;--out:#a78bfa;--sav:#f59e0b;--bad:#ef4444}
+html,html[data-theme="light"],html[data-theme="dark"],body{color-scheme:light!important;background:#f8f9fa!important;color:#17191d!important}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;max-width:480px;margin:auto;font-size:14px;letter-spacing:-.012em;padding-bottom:100px}
+header{display:none!important}main{max-width:480px;padding:18px 20px 110px}#home{padding-top:5px}
+.home-greeting{display:flex;align-items:center;justify-content:space-between;margin:2px 0 22px}
+.home-greeting small{font-size:10px;font-weight:650;letter-spacing:.08em;color:#737b87}
+.home-greeting h2{font-size:21px;font-weight:750;color:#17191d;margin-top:4px}
+.home-greeting .round,.top .round{background:#fff;border:1px solid #e5e7eb;color:#242830;width:42px;height:42px}
+.balance-panel{background:transparent;border:0;box-shadow:none;color:#17191d;padding:0;margin:0 0 22px}.balance-panel:after{display:none}
+.balance-caption{margin-bottom:7px}.balance-caption small{color:#737b87;font-size:12px;font-weight:600;letter-spacing:0}
+.balance-live{color:#16a34a;font-size:10px}.balance-panel .big{font-size:clamp(34px,9vw,43px);font-weight:800;color:#17191d;letter-spacing:-.055em}.balance-panel .big span{font-size:.55em;color:#737b87}
+.home-actions{display:flex;gap:9px;margin-top:17px}
+.home-actions button{flex:1;display:flex;justify-content:center;align-items:center;gap:7px;padding:12px 7px;border:1px solid #e5e7eb;border-radius:30px;background:#fff;color:#242830;font-size:11px;font-weight:650}
+.home-actions button svg{color:#16a34a}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:5px 0 12px}.section-head b{font-size:16px;font-weight:750;color:#17191d}.section-head button{background:transparent;color:#16a34a;padding:5px;font-size:12px}
+.cards{display:flex;gap:13px;overflow-x:auto;margin:0 -20px 20px;padding:0 20px 5px;scrollbar-width:none;scroll-snap-type:x mandatory}.cards::-webkit-scrollbar{display:none}
+.budget-card{flex:0 0 82%;max-width:320px;min-width:260px;min-height:160px;border:0;border-radius:20px;padding:18px;color:#fff;text-align:left;display:flex;flex-direction:column;align-items:stretch;scroll-snap-align:start;box-shadow:0 8px 20px #00000012}
+.budget-card.green{background:linear-gradient(135deg,#4ade80,#22c55e)}.budget-card.purple{background:linear-gradient(135deg,#b9a7ff,#8b5cf6)}
+.card-chip{width:34px;height:25px;border-radius:6px;background:linear-gradient(90deg,#ffffffb0 0 30%,#ffffff45 30% 34%,#ffffffb0 34% 66%,#ffffff45 66% 70%,#ffffffb0 70%);margin-bottom:15px}
+.card-number{font-size:13px;letter-spacing:1.5px;font-weight:650;margin-bottom:auto}.card-details{display:flex;justify-content:space-between;align-items:end;margin-top:20px}.card-details span{display:flex;flex-direction:column;gap:4px}.card-details small{font-size:9px;color:#ffffffd9}.card-details b{font-size:15px;color:#fff}
+.sheet{background:#fff;color:#17191d;border:0;border-radius:22px;padding:12px 15px 16px;margin:14px -5px 0;box-shadow:0 2px 12px #11111108}
+.sheet:before{content:"";display:block;width:36px;height:4px;border-radius:5px;background:#d9dde2;margin:0 auto 13px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}.sheet-head>span{display:flex;flex-direction:column;gap:3px}.sheet-head b{font-size:15px;color:#17191d}.sheet-head small{font-size:10px;color:#9299a3}.sheet-head button{background:transparent;color:#16a34a;padding:4px;font-size:11px}
+.sheet .mini{color:#17191d;border-color:#eef0f2;padding:11px 0}.sheet .mini .dot{background:#f1f3f5;color:#4b5563}.sheet .mini .t{font-size:12px;color:#17191d}.sheet .mini small{color:#9299a3}.sheet .mini>span:last-child{font-size:12px;color:#17191d}.sheet .mini>span:last-child.in{color:#16a34a}
+#analytics{background:#f8f9fa;color:#17191d;padding-top:3px}#analytics .top h1{font-size:19px;color:#17191d}#analytics .top .round{background:#fff;border:1px solid #e5e7eb;color:#242830}
+#analytics .chips{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0 20px}#analytics .chips button{background:#fff;border:1px solid #e5e7eb;border-radius:30px;color:#555d68;padding:9px 5px;font-size:11px}#analytics .chips button.on{background:#4ade80;border-color:#4ade80;color:#fff}
+#analytics>small{display:block;color:#737b87;font-size:11px;margin-bottom:4px}#analytics>.big{font-size:35px;font-weight:800;letter-spacing:-.05em;color:#17191d}#analytics .wave{width:100%;margin:5px 0;overflow:visible}
+#analytics .months{margin:2px 0 14px}#analytics .months button{color:#8b929c;font-size:10px}#analytics .months button.on{color:#16a34a;font-weight:750}
+#analytics .sum{grid-template-columns:1fr 1fr;gap:10px}#analytics .sum .card{background:#fff;border:1px solid #edf0f2;border-radius:16px;padding:13px;color:#17191d}#analytics .sum .dot{background:#dcfce7;color:#16a34a;width:32px;height:32px;margin-bottom:9px}#analytics .sum .card+.card .dot{background:#ede9fe;color:#7c3aed}#analytics .sum b{font-size:16px;color:#17191d}#analytics .sum small{color:#858c96}
+#analytics .banner{background:linear-gradient(135deg,#c4b5fd,#a78bfa);color:#29213d;border:0;border-radius:15px;padding:14px;margin:12px 0}#analytics .banner small{color:#40365b!important}
+#analytics .top b{font-size:14px;color:#17191d}#analytics .top select{background:#fff;color:#343a40;border:1px solid #e5e7eb;border-radius:10px}
+#analytics .card{background:#fff;border:1px solid #edf0f2;color:#17191d;box-shadow:0 1px 3px #00000005}#analytics .mini{color:#17191d;border-color:#edf0f2}#analytics .mini .dot{background:#f1f3f5;color:#4b5563}#analytics .mini small{color:#858c96}#analytics .two{gap:10px}#analytics .chart text{fill:#858c96}
+#history,#tracker,#data{color:#17191d}#history .card,#history .filters,#data .card,#tracker .card{background:#fff;border-color:#e5e7eb;color:#17191d}
+#history input,#history select,#data input,#data select{background:#fff;border-color:#e5e7eb;color:#17191d}#data .menu button{color:#17191d}#data .profile-wallets .account-card{color:#fff}
+#cardDetail,#form,#ask{background:#fff;color:#17191d;border:1px solid #e5e7eb}#cardDetail .mini{color:#17191d;border-color:#edf0f2}
+nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;transform:none!important;width:100%!important;max-width:480px!important;margin:0 auto!important;padding:8px 9px calc(8px + env(safe-area-inset-bottom))!important;background:#fff!important;color:#242830!important;border:0!important;border-top:1px solid #e9ebee!important;border-radius:0!important;box-shadow:0 -4px 18px #0000000c!important;z-index:20}
+nav button{flex:1;min-width:0;min-height:48px;padding:5px 3px!important;border-radius:13px!important;background:transparent!important;color:#8b919a!important;display:flex;flex-direction:column!important;justify-content:center;align-items:center;gap:3px!important;font-size:9px!important}
+nav button svg{width:19px;height:19px}nav button .nav-label{display:inline!important;font-size:9px}nav button.on{background:transparent!important;color:#258347!important}
+nav .fab,nav .fab:hover{position:relative!important;flex:0 0 49px!important;width:49px!important;min-width:49px!important;height:49px!important;min-height:49px!important;margin:-20px 2px 0!important;padding:0!important;border-radius:50%!important;background:#4ade80!important;color:#fff!important;box-shadow:0 5px 15px #4ade8055!important;display:grid!important;place-items:center!important}
+nav .fab svg{width:22px;height:22px}@media(max-width:360px){main{padding-left:15px;padding-right:15px}.home-greeting h2{font-size:18px}.budget-card{flex-basis:88%}}
+
 </style>
 </head>
 <body>
@@ -606,14 +649,18 @@ $('#walletDetailBody').innerHTML=`<div class="detail-total"><small>Current ${s.n
 $('#cardDetail').showModal();
 }
 function renderHome(){
-const sav=sum(tx,'savings'),bal=sum(tx,'income')-regularExpenses(tx)-grossSavings(tx),k=track(),n=tx.filter(t=>t.date===today()).length;
+const bal=sum(tx,'income')-regularExpenses(tx)-grossSavings(tx);
+const n=tx.filter(t=>t.date===today()).length;
 $('#bell').innerHTML=ic('bell')+(n?`<span class="badge">${n>9?'9+':n}</span>`:'');
-const card=(c,name,v,a,b,go)=>`<button class="wallet ${c}" ${go}><i></i><span class="stars"><span>****</span><span>****</span><span>****</span><span>${name}</span></span><span class="row"><span>Total ${name==='INCOME'?'income':'expenses'}<br><b>${money(v)}</b></span><span>${a}<br><strong>${b}</strong></span></span></button>`;
-$('#home').innerHTML=`<div class="home-greeting"><div><small>GOOD MORNING</small><h2>Gbadeyanka Oluwabukunmi</h2></div><button class="round" id="bell" aria-label="Today’s summary">${ic('bell')}</button></div>
-<div class="balance-panel"><div class="balance-caption"><small>TOTAL BALANCE</small><span class="balance-live"><i></i> LIVE</span></div>${big(bal)}<div class="home-actions"><button data-new="expense">${ic('up')}<span>Expense</span></button><button data-new="income">${ic('down')}<span>Income</span></button><button data-new="savings_spend">${ic('save')}<span>Spend savings</span></button></div></div>
+$('#home').innerHTML=`<div class="home-greeting"><div><small>${new Date().getHours()<12?'GOOD MORNING':new Date().getHours()<17?'GOOD AFTERNOON':'GOOD EVENING'}</small><h2>Gbadeyanka Oluwabukunmi</h2></div><button class="round" id="bell" aria-label="Today’s summary">${ic('bell')}</button></div>
+<div class="balance-panel"><div class="balance-caption"><small>TOTAL BALANCE</small><span class="balance-live"><i></i> AVAILABLE</span></div>${big(bal)}<div class="home-actions"><button data-new="expense">${ic('up')}<span>Transfer</span></button><button data-new="income">${ic('down')}<span>Request</span></button><button data-go="data">${ic('grid')}<span>More</span></button></div></div>
 <div class="section-head"><b>My Cards</b><button data-new="savings">＋ Add</button></div>
-<div class="cards">${card('','INCOME',sum(tx,'income'),'ACCOUNT','VISA •••• 1057','data-go="analytics"')}${card('l','SAVINGS',sum(tx,'savings'),'ACCOUNT','VERVE •••• 8164','data-go="data"')}</div>
-<div class="sheet"><div class="sheet-head"><span><b>Latest Transactions</b><small>Recent activity</small></span><button data-go="history">See all</button></div>${tx.length?tx.slice(0,4).map(mini).join(''):empty('No transactions yet. Tap the green button to add one.')}</div>`}
+<div class="cards" id="cardsCarousel">
+<button class="budget-card green" data-go="analytics"><span class="card-chip"></span><span class="card-number">•••• •••• •••• 1057</span><span class="card-details"><span><small>INCOME TOTAL</small><b>${money(sum(tx,'income'))}</b></span><span><small>ACCOUNT</small><b>VISA</b></span></span></button>
+<button class="budget-card purple" data-go="data"><span class="card-chip"></span><span class="card-number">•••• •••• •••• 8164</span><span class="card-details"><span><small>SAVINGS BALANCE</small><b>${money(sum(tx,'savings'))}</b></span><span><small>ACCOUNT</small><b>VERVE</b></span></span></button>
+</div>
+<div class="sheet"><div class="sheet-head"><span><b>Latest Transactions</b><small>Recent activity</small></span><button data-go="history">See all</button></div>${tx.length?tx.slice(0,5).map(mini).join(''):empty('No transactions yet. Tap the green button to add one.')}</div>`
+}
 
 let chip='all',month=6,range='today';
 function analyticsTop(){
